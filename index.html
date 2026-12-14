@@ -535,7 +535,7 @@
     { id: 'yena', name: '김예나', initial: '예', color: 'var(--butter)' },
     { id: 'eri', name: '예리', initial: '리', color: 'var(--lilac)' }
   ];
-  var dinnerDefault = { oh: 'unknown', kim: 'unknown', yena: 'home', eri: 'skip' };
+  var dinnerDefault = { oh: 'unknown', kim: 'unknown', yena: 'unknown', eri: 'unknown' };
   var dinnerSaved = load(KEY.dinner + todayStr, null);
   var dinner = {};
   FAMILY.forEach(function (p) {
@@ -890,7 +890,6 @@
   /* ================= 쿠폰 ================= */
   (function renderCoupons() {
     var list = [
-      { side: '20%', alt: false, name: '오아시스 8주년 기념 20% 할인', date: '2026-12-14', label: '~2026.12.14' },
       { side: '70%', alt: true, name: '[ONFAN] 소상공인 최대 70% 할인', date: '2026-12-31', label: '~2026.12.31' }
     ];
     var html = '';

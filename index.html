@@ -647,9 +647,9 @@
   /* ================= 가족 공동 할 일 ================= */
   var seedTasks = [
     { id: 't1', text: '분리수거 · 다음 배출일 내일 수요일(12/23) (목요일 오전 8시 전까지)', who: '공통', done: false, note: '수·일요일 배출' },
-    { id: 't_xmas_24', text: '크리스마스 일정 공유 · 12/24(목) 저녁 일정', who: '공통', done: false, note: '가족 각자 공유' },
-    { id: 't_xmas_25', text: '크리스마스 일정 공유 · 12/25(금) 오전 / 오후 / 저녁', who: '공통', done: false, note: '가족 각자 공유' },
-    { id: 't_xmas_26', text: '크리스마스 일정 공유 · 12/26(토) 종일 일정', who: '공통', done: false, note: '가족 각자 공유' }
+    { id: 't_xmas_24', text: '크리스마스 일정 공유 · 12/24(목) 저녁 일정 (예리: 집)', who: '공통', done: false, note: '예리 회신 완료 · 김예나·김철 대기 중' },
+    { id: 't_xmas_25', text: '크리스마스 일정 공유 · 12/25(금) 오전 / 오후 / 저녁 (예리: 아침부터 외출)', who: '공통', done: false, note: '예리 회신 완료 · 김예나·김철 대기 중' },
+    { id: 't_xmas_26', text: '크리스마스 일정 공유 · 12/26(토) 종일 일정 (예리: 외출 중, 저녁 귀가)', who: '공통', done: false, note: '예리 회신 완료 · 김예나·김철 대기 중' }
   ];
   var seedGrocery = [
     { id: 'g1', text: '그릭 요거트', who: '김예나', done: true, note: '11/18 주문' },
@@ -682,8 +682,12 @@
 
   var tasks = normalize(load(KEY.tasks, null), seedTasks);
   seedTasks.forEach(function (st) {
-    if (st.id !== 't1' && !tasks.some(function (t) { return t.id === st.id; })) {
+    var existing = tasks.filter(function (t) { return t.id === st.id; })[0];
+    if (st.id !== 't1' && !existing) {
       tasks.push(Object.assign({}, st));
+    } else if (existing && st.id.indexOf('t_xmas_') === 0) {
+      existing.text = st.text;
+      existing.note = st.note;
     }
   });
   var grocery = normalize(load(KEY.grocery, null), seedGrocery);

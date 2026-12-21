@@ -535,7 +535,7 @@
     { id: 'yena', name: '김예나', initial: '예', color: 'var(--butter)' },
     { id: 'eri', name: '예리', initial: '리', color: 'var(--lilac)' }
   ];
-  var dinnerDefault = { oh: 'unknown', kim: 'unknown', yena: 'skip', eri: 'skip' };
+  var dinnerDefault = { oh: 'unknown', kim: 'unknown', yena: 'unknown', eri: 'unknown' };
   var dinnerSaved = load(KEY.dinner + todayStr, null);
   var dinner = {};
   FAMILY.forEach(function (p) {
@@ -646,7 +646,7 @@
 
   /* ================= 가족 공동 할 일 ================= */
   var seedTasks = [
-    { id: 't1', text: '분리수거 · 어제(12/20 일) 못 내놓으셨다면 오늘(12/21 월) 오전 8시 전까지 (다음 배출 수요일 12/23)', who: '공통', done: false, note: '수·일요일 배출' },
+    { id: 't1', text: '분리수거 · 다음 배출일 내일 수요일(12/23) (목요일 오전 8시 전까지)', who: '공통', done: false, note: '수·일요일 배출' },
     { id: 't_xmas_24', text: '크리스마스 일정 공유 · 12/24(목) 저녁 일정', who: '공통', done: false, note: '가족 각자 공유' },
     { id: 't_xmas_25', text: '크리스마스 일정 공유 · 12/25(금) 오전 / 오후 / 저녁', who: '공통', done: false, note: '가족 각자 공유' },
     { id: 't_xmas_26', text: '크리스마스 일정 공유 · 12/26(토) 종일 일정', who: '공통', done: false, note: '가족 각자 공유' }
